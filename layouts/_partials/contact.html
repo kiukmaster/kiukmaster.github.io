@@ -8,6 +8,7 @@
   </a>
   <button id="copy-email" type="button" data-email="{{ $author.email }}" aria-label="이메일 주소 복사" data-i18n-aria="copyEmail" title="{{ $author.email }}" data-js hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+    {{ if .IsHome }}<span>{{ $author.email }}</span>{{ end }}
   </button>
   <noscript><span>{{ $author.email }}</span></noscript>
 </div>

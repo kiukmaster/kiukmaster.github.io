@@ -1,3 +1,12 @@
 {{ define "main" }}
-{{ partial "classic-profile.html" . }}
+{{ with site.GetPage "/introduction" }}
+<article class="home-introduction" id="introduction" aria-labelledby="introduction-title" lang="ko">
+  <header class="introduction-heading">
+    <h1 class="introduction-title" id="introduction-title" tabindex="-1">{{ .Title }}</h1>
+    <p class="introduction-role">{{ site.Params.author.role }}</p>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ partial "contact.html" $ }}
+</article>
+{{ end }}
 {{ end }}

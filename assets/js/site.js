@@ -148,8 +148,7 @@
     let timer;
     let failedMode = null;
     let composing = false;
-    const inBlogFrame = window.frameElement?.id === 'blog-frame';
-    const stored = inBlogFrame ? window.parent.history.state?.kiukClassicList : null;
+    const stored = history.state?.blogList;
     const restored = stored?.url === location.href ? stored : null;
     const queryKey = () => JSON.stringify([state.q, state.category, state.tag, state.sort]);
     const initialQuery = JSON.stringify(['', feed.dataset.category || '', feed.dataset.tag || '', 'newest']);
@@ -177,8 +176,9 @@
       for (const key of ['q', 'category', 'tag']) if (state[key]) url.searchParams.set(key, state[key]);
       if (state.sort !== 'newest') url.searchParams.set('sort', state.sort);
       if (url.pathname === location.pathname && url.search === location.search) return;
-      history.replaceState(null, '', url.pathname + url.search);
-      document.dispatchEvent(new Event('kiuk:location-replaced'));
+      const nextState = { ...history.state };
+      delete nextState.blogList;
+      history.replaceState(nextState, '', url.pathname + url.search);
     }
 
     function getPosts() {
@@ -248,7 +248,7 @@
         failedMode = null;
         updateControls();
         if (shouldMoveFocus()) (firstAddedTitle || search).focus();
-        if (inBlogFrame && trigger) rememberList();
+        if (trigger) rememberList();
       } catch {
         if (token !== request) return;
         failedMode = mode;
@@ -280,21 +280,20 @@
     });
     more.addEventListener('click', () => load('more', more));
     retry.addEventListener('click', () => load(failedMode, retry));
-    function rememberList() {
-      if (!window.frameElement?.isConnected || window.parent.location.href !== location.href || renderedQuery !== queryKey()) return;
-      const focus = document.activeElement?.closest('.post-card h2 a')?.href || '';
+    function rememberList(selectedLink = null) {
+      if (renderedQuery !== queryKey()) return;
+      const link = selectedLink || document.activeElement?.closest('.post-card h2 a');
+      const previous = history.state?.blogList;
+      const focus = link?.href || (previous?.url === location.href ? previous.focus : '');
       const snapshot = { url: location.href, count: end - start, y: window.scrollY, focus };
-      const navigation = window.parent.history;
-      navigation.replaceState({ ...navigation.state, kiukClassicList: snapshot }, '');
+      history.replaceState({ ...history.state, blogList: snapshot }, '');
     }
 
-    if (inBlogFrame) {
-      // 링크가 바깥 주소창을 바꾸기 전에 돌아올 목록의 위치를 기록합니다.
-      document.addEventListener('click', event => {
-        if (event.target.closest?.('a[href]')) rememberList();
-      }, true);
-      window.addEventListener('scrollend', rememberList);
-    } else window.addEventListener('popstate', () => location.reload());
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (link) rememberList(link.closest('.post-card h2 a'));
+    }, true);
+    window.addEventListener('scrollend', () => rememberList());
     updateControls();
     const hasFilters = ['q', 'category', 'tag', 'sort'].some(key => params.get(key));
     const countToShow = Math.max(pageSize, restored?.count || 0);
@@ -304,7 +303,7 @@
     if (restored) {
       const restoreRequest = request;
       Promise.resolve(ready).then(() => {
-        if (restoreRequest !== request || failedMode || !window.frameElement?.isConnected || window.parent.location.href !== location.href) return;
+        if (restoreRequest !== request || failedMode || restored.url !== location.href) return;
         const link = Array.from(list.querySelectorAll('h2 a')).find(item => item.href === restored.focus);
         if (link && document.activeElement === document.body) link.focus({ preventScroll: true });
         window.scrollTo({ top: restored.y, behavior: 'instant' });
@@ -378,8 +377,6 @@
     try { notify(await copyText(email.dataset.email) ? 'emailCopied' : 'copyFail'); }
     finally { email.disabled = false; }
   });
-  if (root.classList.contains('shell-ready')) return;
-
   document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
     if (!['ko', 'en'].includes(button.dataset.lang)) return;
     language = button.dataset.lang;

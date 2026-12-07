@@ -2,12 +2,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="gray" data-storage-root="/">
 <head>{{ partial "head.html" . }}</head>
-<body{{ if .IsHome }} class="home-page"{{ end }}>
-  {{ $catalog := partialCached "shell-catalog.html" site }}
-  {{ with index $catalog.routes .RelPermalink }}
-    {{ partial "shell.html" (dict "page" $ "fs" $catalog.fs "startPath" .) }}
-  {{ end }}
-  <div id="site-content">
+<body>
   <a class="skip-link" href="#page-content" data-i18n="skip">{{ partial "t.html" "skip" }}</a>
   {{ partial "header.html" . }}
   {{ if and .IsPage (eq .Section "posts") }}<div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>{{ end }}
@@ -16,7 +11,6 @@
     <main id="page-content" class="page-content {{ if .IsPage }}article-main{{ end }}" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   </div>
   <footer class="site-footer">© {{ site.Params.author.name }}</footer>
-  </div>
   <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

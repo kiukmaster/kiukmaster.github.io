@@ -278,12 +278,12 @@ input:focus, select:focus { border-color: var(--strong-border); }
 .taxonomy-list a:hover { color: var(--accent); }
 .home-layout, .wide-layout { display: block; max-width: 1000px; }
 .home-introduction { max-width: 740px; margin: 14px auto 0; }
-.introduction-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 24px; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
+.introduction-heading { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--border); text-align: center; }
 .introduction-title { font-family: var(--font-serif); font-size: clamp(32px, 4vw, 44px); font-weight: 500; line-height: 1.5; letter-spacing: -.035em; }
 .introduction-role { margin-top: 8px; color: var(--muted); font-size: 14px; }
-.introduction-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border); }
-.introduction-links a { padding: 4px 0; color: var(--sage); font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
-.introduction-links a:hover { color: var(--accent); }
+.home-introduction .social-links { gap: 4px 12px; margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border); }
+.home-introduction .social-links a, .home-introduction .social-links button { min-width: 44px; min-height: 44px; }
+.home-introduction .social-links button { width: auto; gap: 8px; }
 .not-found-layout { display: flex; min-height: 60vh; max-width: 720px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; }
 .not-found-layout h1 { font-size: 40px; }
 .site-footer { max-width: 1176px; margin: 85px auto 0; padding: 24px 0 30px; border-top: 1px solid var(--border); color: var(--subtle); font-size: 12px; }
@@ -377,7 +377,6 @@ input:focus, select:focus { border-color: var(--strong-border); }
   .home-introduction { margin-top: 4px; }
   .introduction-heading { margin-bottom: 28px; padding-bottom: 24px; }
   .introduction-role { font-size: 13px; }
-  .introduction-links { gap: 12px 20px; }
   .site-footer { margin: 55px 24px 0; padding-bottom: 22px; font-size: 11px; }
 }
 @media (max-width: 480px) {
